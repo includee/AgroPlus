@@ -1,0 +1,58 @@
+{% extends 'wrapper.html' %}
+{% block content %}
+{% block weather %}
+    <div class="container my-5">
+        <h1 class="text-center mb-2" style="font-family: 'Poppins', sans-serif; font-weight: 600; color: #333;">
+            Weather Information
+        </h1>
+        <h6 class="text-center">Weather has a significant impact on the prevalence of pests and diseases, the availability of water, and the amount of fertilizer needed to grow crops</h6></br>
+        <form method="POST" class="w-50 mx-auto d-flex">
+            {% csrf_token %}
+            <input type="text" class="form-control me-2" name="city" placeholder="Enter City Name..." required>
+            <button class="btn btn-warning opacity-75" type="submit">Add</button>
+        </form>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            {% for weather in weather_data %}
+                <div class="col-lg-4 col-md-6 col-sm-8 mb-4">
+                    <div class="card shadow-sm border-0 rounded-3 bg-warning bg-opacity-75">
+                        <div class="card-body d-flex flex-row align-items-center">
+                            <div class="d-flex align-items-center justify-content-center bg-light rounded-circle me-3" 
+                                 style="width: 80px; height: 80px;">
+                                <img src="http://openweathermap.org/img/w/{{ weather.icon }}.png" alt="Weather Icon" 
+                                     style="width: 60px;" class="img-fluid">
+                            </div>
+                            <div>
+                                <h3 class="card-title mb-1 text-grey" style="font-weight: bold; color: #555;">
+                                    {{ weather.city }}
+                                </h3>
+                                <h6 class="card-subtitle mb-4 text-muted">{{ weather.desc }}</h6>
+                                <p class="card-text mb-1">
+                                    <span style="font-weight: 500; color: #333;">Temp:</span> {{ weather.temp }}&deg;C
+                                </p>
+                                <p class="card-text mb-1">
+                                    <span style="font-weight: 500; color: #333;">Humidity:</span> {{ weather.humi }} gm/m<sup>3</sup>
+                                </p>
+                                <p class="card-text mb-1">
+                                    <span style="font-weight: 500; color: #333;">Pressure:</span> {{ weather.pres }} pa
+                                </p>
+                                <p class="card-text mb-1">
+                                    <span style="font-weight: 500; color: #333;">Sea Level:</span> {{ weather.slevel }} m
+                                </p>
+                                <p class="card-text mb-1">
+                                    <span style="font-weight: 500; color: #333;">Ground Level:</span> {{ weather.glevel }} m
+                                </p>
+                                <p class="card-text mb-1">
+                                    <span style="font-weight: 500; color: #333;">Wind Speed:</span> {{ weather.wind }} km/h
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
+{% endblock content %}

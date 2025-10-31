@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    /* Custom Styles for Crop Prediction Form */
+    .container-fluid {
+        padding: 0 15px;
+    }
+
+    .card {
+        border-radius: 12px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+    }
+
+    .card-body {
+        padding: 30px;
+    }
+
+    h2 {
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .btn {
+        font-size: 18px;
+        font-weight: 500;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .output-area {
+        text-align: center;
+    }
+
+    .output-area h2 {
+        font-weight: 700;
+        color: #27ae60;
+        font-size: 2rem;
+    }
+
+    .crop-image-placeholder img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+        .output-area h2 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<div class="container-fluid my-5">
+    <div class="row">
+        <!-- Left Side: Form -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 bg-warning bg-opacity-75">
+                <div class="card-body p-4">
+                    <h2 class="text-center mb-4">Crop Prediction</h2>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="form-group mb-3">
+                            {{ form.as_p }}
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Predict Crop</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Output -->
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+            {% if crop_prediction %}
+                <div class="output-area text-center">
+                    <h2 class="mb-3">Recommended Crop: {{ crop_prediction }}</h2>
+                    <!-- Placeholder for Crop Image -->
+                    <div class="crop-image-placeholder mt-4">
+                        <img src="../crop_images/{{crop_prediction}}.jpeg" alt="Image of {{ crop_prediction }}" class="img-fluid" style="width: 100%; height: auto;">
+                    </div>
+                    
+                </div>
+            {% else %}
+                <div class="output-area text-center">
+                    <h4 class="text-muted">Your prediction will appear here.</h4>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock content %}
